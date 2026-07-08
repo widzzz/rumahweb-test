@@ -1,0 +1,372 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Rumahweb",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/users": {
+      "post": {
+        "summary": "Register",
+        "responses": {
+          "201": {
+            "description": "Register",
+            "headers": {
+              "connection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "keep-alive"
+              },
+              "content-length": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "277"
+              },
+              "date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Wed, 08 Jul 2026 04:44:06 GMT"
+              },
+              "etag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"115-fgcGSVNbfdrCeF9t1/lEeWPbdV4\""
+              },
+              "keep-alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "x-powered-by": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Express"
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "User registered successfully.",
+                  "user": {
+                    "id": 4,
+                    "username": "johndoe3",
+                    "name": "John Doe"
+                  },
+                  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwidXNlcm5hbWUiOiJqb2huZG9lMyIsImlhdCI6MTc4MzQ4NTg0NiwiZXhwIjoxNzgzNTcyMjQ2fQ.SXTYPkyJZ6oTkCSvYqIK3tl9MILMYuMB-yJexLtcI54"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "Register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "username": "johndoe4",
+                "name": "John Doe",
+                "password": "mypassword123"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Get all users",
+        "responses": {
+          "200": {
+            "description": "Get all users",
+            "headers": {
+              "connection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "keep-alive"
+              },
+              "content-length": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "248"
+              },
+              "date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Wed, 08 Jul 2026 04:51:48 GMT"
+              },
+              "etag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"f8-EoNLGtrbTqDwzaTfgb4IeltsCK0\""
+              },
+              "keep-alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "x-powered-by": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Express"
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Users retrieved successfully.",
+                  "users": [
+                    {
+                      "id": 1,
+                      "username": "johndoe",
+                      "name": "John Doe"
+                    },
+                    {
+                      "id": 2,
+                      "username": "johndoe1",
+                      "name": "John Doe"
+                    },
+                    {
+                      "id": 3,
+                      "username": "johndoe2",
+                      "name": "John Doe"
+                    },
+                    {
+                      "id": 4,
+                      "username": "johndoe3",
+                      "name": "John Doe"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "operationId": "Get_all_users",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/login": {
+      "post": {
+        "summary": "Login",
+        "responses": {
+          "200": {
+            "description": "Login",
+            "headers": {
+              "connection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "keep-alive"
+              },
+              "content-length": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "262"
+              },
+              "date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Wed, 08 Jul 2026 04:56:37 GMT"
+              },
+              "etag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"106-z5ECVyvTwzEdjwgUgRmzETcP6mQ\""
+              },
+              "keep-alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "x-powered-by": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Express"
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Login successful.",
+                  "user": {
+                    "id": 1,
+                    "username": "johndoe",
+                    "name": "John Doe"
+                  },
+                  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJqb2huZG9lIiwiaWF0IjoxNzgzNDg2NTk3LCJleHAiOjE3ODM1NzI5OTd9.15dE8XR-ZNoxG19HXvXLtFHZFFp0lBPwU3aPsddkroU"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "Login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "username": "johndoe4",
+                "password": "mypassword123"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/1": {
+      "get": {
+        "summary": "Get specific users",
+        "responses": {
+          "200": {
+            "description": "Get specific users",
+            "headers": {
+              "content-length": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "105"
+              },
+              "date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Wed, 08 Jul 2026 04:53:54 GMT"
+              },
+              "etag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"69-dVRJIttCJXZBM1AUi8RI4m0mZRU\""
+              },
+              "x-powered-by": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Express"
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "User details retrieved successfully.",
+                  "user": {
+                    "id": 1,
+                    "username": "johndoe",
+                    "name": "John Doe"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "Get_specific_users",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "Edit a user",
+        "responses": {
+          "200": {
+            "description": "Edit a user",
+            "headers": {
+              "connection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "keep-alive"
+              },
+              "content-length": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "48"
+              },
+              "date": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Wed, 08 Jul 2026 05:03:56 GMT"
+              },
+              "etag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"30-2IJ7lePrYU+yOvLS46ShgO0EwFk\""
+              },
+              "keep-alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "x-powered-by": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Express"
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "User profile updated successfully."
+                }
+              }
+            }
+          }
+        },
+        "operationId": "Edit_a_user",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "username": "john_changed",
+                "name": "Johnathan Doe"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
