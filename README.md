@@ -21,4 +21,4 @@ Run with this commands
 node index.js
 ```
 
-The OpenAPI JSON you can import to Prisma is `Rumahweb-openapi.json`
+The OpenAPI JSON you can import to Postman is `Rumahweb-openapi.json`
